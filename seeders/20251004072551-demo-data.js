@@ -120,18 +120,20 @@ module.exports = {
 
     // 7) Créer des Gérants (10 gérants avec mot de passe hashé)
     const gerants = [];
-    for (let i = 0; i < 10; i++) {
-      const password = await bcrypt.hash('admin123', 10);
-      gerants.push({
-        firstname: faker.person.firstName(),
-        lastname: faker.person.lastName(),
-        email: faker.internet.email(),
-        phone: faker.phone.number(),
-        password,
-        createdAt: new Date(),
-        updatedAt: new Date()
-      });
-    }
+for (let i = 0; i < 10; i++) {
+  const passwordHash = await bcrypt.hash('password', 10); // mot de passe par défaut
+
+  gerants.push({
+    firstname: faker.person.firstName(),
+    lastname: faker.person.lastName(),
+    email: faker.internet.email(),
+    phone: faker.phone.number(),
+    password: passwordHash, // ✅ Hash du mot de passe
+    createdAt: new Date(),
+    updatedAt: new Date()
+  });
+}
+    
     await Gerant.bulkCreate(gerants);
     console.log('✅ 10 gérants créés avec mot de passe hashé');
 
