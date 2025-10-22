@@ -3,57 +3,55 @@ const express = require('express');
 const router = express.Router();
 const { Facture } = require('../models');
 
-// Créer une facture
+// Create
 router.post('/', async (req, res) => {
   try {
-    const facture = await Facture.create(req.body);
-    res.status(201).json(facture);
+    const item = await Facture.create(req.body);
+    res.status(201).json(item);
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
 });
 
-// Toutes les factures
+// Read all
 router.get('/', async (_req, res) => {
   try {
-    const factures = await Facture.findAll();
-    res.json(factures);
+    const items = await Facture.findAll();
+    res.json(items);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// Une facture
+// Read one
 router.get('/:id', async (req, res) => {
   try {
-    const facture = await Facture.findByPk(req.params.id);
-    if (!facture) return res.status(404).json({ error: 'Facture non trouvée' });
-    res.json(facture);
+    const item = await Facture.findByPk(req.params.id);
+    if (!item) return res.status(404).json({ error: 'Facture non trouvée' });
+    res.json(item);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
 
-// Modifier une facture
+// Update
 router.put('/:id', async (req, res) => {
   try {
-    const facture = await Facture.findByPk(req.params.id);
-    if (!facture) return res.status(404).json({ error: 'Facture non trouvée' });
-
-    await facture.update(req.body);
-    res.json(facture);
+    const item = await Facture.findByPk(req.params.id);
+    if (!item) return res.status(404).json({ error: 'Facture non trouvée' });
+    await item.update(req.body);
+    res.json(item);
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
 });
 
-// Supprimer une facture
+// Delete
 router.delete('/:id', async (req, res) => {
   try {
-    const facture = await Facture.findByPk(req.params.id);
-    if (!facture) return res.status(404).json({ error: 'Facture non trouvée' });
-
-    await facture.destroy();
+    const item = await Facture.findByPk(req.params.id);
+    if (!item) return res.status(404).json({ error: 'Facture non trouvée' });
+    await item.destroy();
     res.status(204).send();
   } catch (err) {
     res.status(500).json({ error: err.message });
